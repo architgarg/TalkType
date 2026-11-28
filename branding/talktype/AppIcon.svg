@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A4C"/><stop offset="1" stop-color="#D6246E"/></linearGradient>
 <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-opacity=".25"/></filter></defs>
 <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#g)"/>
 <g fill="#fff" filter="url(#s)">
@@ -8,7 +8,7 @@
 <rect x="450" y="292" width="60" height="440" rx="30"/>
 <rect x="550" y="382" width="60" height="260" rx="30"/>
 </g>
-<g fill="#FFD45C" filter="url(#s)">
+<g fill="#FFE36E" filter="url(#s)">
 <rect x="696" y="282" width="40" height="460" rx="12"/>
 <rect x="650" y="272" width="132" height="34" rx="17"/>
 <rect x="650" y="718" width="132" height="34" rx="17"/>
