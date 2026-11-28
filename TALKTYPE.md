@@ -5,6 +5,17 @@ This repo tracks upstream VoiceInk unchanged. Branding is applied **on CI at bui
 
 `README.md` and everything else outside the files listed below belong to upstream. Don't edit them, or pulls will conflict.
 
+## Update TalkType (start here)
+
+Do this when you want the latest VoiceInk changes in TalkType. You can follow it yourself, or open Claude Code in this repo and say *"follow TALKTYPE.md to update TalkType"*.
+
+1. **Run `scripts/talktype/release.sh`.** If it prints "No upstream changes", you're done: nothing to build.
+2. **Otherwise it merges upstream, pushes, and tags a build.** Watch the run: `gh run watch -R architgarg/TalkType` (or the Actions tab). It takes about 20 minutes.
+3. **If the run fails**, read the log (`gh run view <id> --log-failed`) and use [When a build fails](#when-a-build-fails). Fix only our files, commit to `main`, then tag again: `git tag tt-v<version>.$(date +%Y%m%d%H%M) && git push origin <tag>`. Repeat until green.
+4. **Done when** the release page lists `TalkType-<tag>.zip`. Then install it (see [Installing a build](#installing-a-build)).
+
+Stop and ask the human before: allowing a secret GitHub blocked, force-pushing, deleting tags or releases, or resolving a merge conflict in an upstream file.
+
 ## Files that are ours
 
 | Path | What it does |
@@ -30,17 +41,11 @@ After a fresh clone, add upstream again:
 git remote add upstream git@github.com:Beingpax/VoiceInk.git
 ```
 
-## New upstream release → new TalkType build
+## What release.sh does
 
-```sh
-scripts/talktype/release.sh
-```
+It checks the working tree is clean, fetches upstream, and exits if upstream has nothing newer than the last `tt-*` build. Otherwise it merges `upstream/main` into `main`, pushes, then tags `tt-v<upstream version>` (adding `.YYYYMMDDHHMM` if that tag already exists) and pushes the tag. The tag push starts CI, which publishes `TalkType-<tag>.zip` on the Releases page.
 
-It checks the working tree is clean, merges `upstream/main` into `main`, pushes, then tags `tt-v<upstream version>` (adding `.YYYYMMDDHHMM` if that tag already exists) and pushes the tag. The tag push starts CI. About 20 minutes later `TalkType-<tag>.zip` is on the Releases page.
-
-Watch it at https://github.com/architgarg/TalkType/actions.
-
-### Rebuild without new upstream code
+## Rebuild without new upstream code
 
 For example, after changing the icon:
 
