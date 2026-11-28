@@ -1,0 +1,63 @@
+name: TalkType Release
+
+on:
+  push:
+    tags: ["tt-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tt-* tag to (re)build"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: talktype-release-${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - name: Checkout the tagged source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Select latest stable Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+          swift --version
+
+      - name: Cache whisper.xcframework
+        uses: actions/cache@v4
+        with:
+          path: ~/VoiceInk-Dependencies/whisper.cpp/build-apple/whisper.xcframework
+          key: whisper-xcframework-${{ runner.os }}-v1
+
+      - name: Apply TalkType branding
+        run: scripts/talktype/rebrand.sh
+
+      - name: Build (ad-hoc signed, local variant)
+        run: make local LOCAL_CODESIGN_IDENTITY=-
+
+      - name: Zip the app
+        run: |
+          APP=".local-build/Build/Products/Release/TalkType.app"
+          test -d "$APP" || { echo "$APP not found"; exit 1; }
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "TalkType-$TAG.zip"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "TalkType-$TAG.zip" --clobber
+          else
+            gh release create "$TAG" "TalkType-$TAG.zip" --title "TalkType $TAG" --notes \
+              "Built from upstream VoiceInk ${TAG#tt-}. Ad-hoc signed: after unzipping, run \`xattr -dr com.apple.quarantine TalkType.app\` before first launch."
+          fi
