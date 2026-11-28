@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- TalkType "Wave to Cursor" (Sunrise), animated: bars bounce like speech, cursor blinks.
+     Self-contained CSS animation; works in browsers, WKWebView and <img>. Static twin: AppIcon.svg -->
+<style>
+  .wb, .caret { transform-box: fill-box; }
+  .wb { transform-origin: center; animation: talk 1s ease-in-out infinite alternate; }
+  .w1 { animation-delay: -.35s; } .w2 { animation-delay: -.7s; }
+  .w3 { animation-delay: -.15s; } .w4 { animation-delay: -.55s; }
+  .caret { animation: blink 1.1s steps(1) infinite; }
+  @keyframes talk { 0% { transform: scaleY(1); } 45% { transform: scaleY(.5); } 100% { transform: scaleY(1.15); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .wb, .caret { animation: none; } }
+</style>
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A4C"/><stop offset="1" stop-color="#D6246E"/></linearGradient>
+  <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-opacity=".25"/></filter>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#g)"/>
+<g fill="#FFFFFF" filter="url(#s)">
+  <rect class="wb w1" x="250" y="432" width="60" height="160" rx="30"/>
+  <rect class="wb w2" x="350" y="362" width="60" height="300" rx="30"/>
+  <rect class="wb w3" x="450" y="292" width="60" height="440" rx="30"/>
+  <rect class="wb w4" x="550" y="382" width="60" height="260" rx="30"/>
+</g>
+<g class="caret" fill="#FFE36E" filter="url(#s)">
+  <rect x="696" y="282" width="40" height="460" rx="12"/>
+  <rect x="650" y="272" width="132" height="34" rx="17"/>
+  <rect x="650" y="718" width="132" height="34" rx="17"/>
+</g>
+</svg>
